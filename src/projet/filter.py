@@ -60,3 +60,18 @@ class Filter:
         img = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         img1 = cv2.Canny(img, 100, 200)
         return cv2.cvtColor(img1, cv2.COLOR_GRAY2BGR)
+
+    @staticmethod
+    def sepia(frame):
+        kernel = np.array([
+            [0.272, 0.534, 0.131],
+            [0.349, 0.686, 0.168],
+            [0.393, 0.769, 0.189],
+        ], dtype=np.float32)
+        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        return cv2.transform(rgb, kernel)
+
+    @staticmethod
+    def pencil_sketch(frame):
+        _, sketch = cv2.pencilSketch(frame)
+        return sketch

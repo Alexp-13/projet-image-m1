@@ -26,6 +26,8 @@ filters = {
     "Closing": Filter.closing,
     "Image gradient - Laplacian": Filter.laplacian,
     "Canny edge detection": Filter.canny_edge_detection,
+    "Sépia": Filter.sepia,
+    "Crayon": Filter.pencil_sketch,
 }
 filter_sliders = {
     "Binary threshold": dict(valmin=0, valmax=255, valinit=100, valstep=1),
