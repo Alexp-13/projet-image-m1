@@ -120,7 +120,7 @@ def detect_faces(image, face_cascade, eye_cascade=None, glasses=None):
             )
         overlay_sunglasses(image, glasses, center_x, center_y, glasses_width)
 
-    return len(faces)
+    return faces
 
 
 def show_image(image, face_cascade):
