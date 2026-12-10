@@ -3,6 +3,10 @@ import matplotlib.pyplot as plt
 from matplotlib.widgets import CheckButtons
 
 from projet.filter import Filter
+from src.projet.face_detection import load_cascade, detect_faces
+
+FACE_CASCADE_PATH = "./haarcascade_frontalface_alt.xml"
+FACE_CASCADE = load_cascade(FACE_CASCADE_PATH)
 
 cap = cv2.VideoCapture(0)
 if not cap.isOpened():
@@ -24,6 +28,8 @@ try:
         if not ret:
             print("Failed to grab frame")
             break
+
+        detect_faces(frame, FACE_CASCADE)
 
         for label, filter_func in filters.items():
             if controls.get_status()[list(filters.keys()).index(label)]:
