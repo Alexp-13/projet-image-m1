@@ -1,6 +1,6 @@
 import cv2
 import numpy as np
-from src.projet.face_detection import load_cascade, detect_faces
+from src.projet.face_detection import load_cascade, detect_faces, detect_eyes
 
 
 class Filter:
@@ -93,4 +93,42 @@ class Filter:
                 roi[:, :, c] = (alpha * filtre_bgr[:, :, c]) + ((1 - alpha) * roi[:, :, c])
             frame[y:y+h, x:x+w] = roi
 
+        return frame
+
+    @staticmethod
+    def overlay_sunglasses(frame):
+        FACE_CASCADE_PATH = "./haarcascade_frontalface_alt.xml"
+        FACE_CASCADE = load_cascade(FACE_CASCADE_PATH)
+
+        EYE_CASCADE_PATH = "./haarcascade_eye_tree_eyeglasses.xml"
+        EYE_CASCADE = load_cascade(EYE_CASCADE_PATH)
+
+        faces = detect_faces(frame, FACE_CASCADE)
+        for face_x, face_y, face_width, face_height in faces:
+            glasses, center_x, center_y, target_width = detect_eyes(frame, face_x, face_y, face_width, face_height, eye_cascade=EYE_CASCADE)
+
+            source_height, source_width = glasses.shape[:2]
+            target_height = max(1, round(target_width * source_height / source_width))
+            interpolation = cv2.INTER_AREA if target_width < source_width else cv2.INTER_LINEAR
+            resized = cv2.resize(glasses, (target_width, target_height), interpolation=interpolation)
+
+            left = center_x - target_width // 2
+            top = center_y - target_height // 2
+            x1, y1 = max(0, left), max(0, top)
+            x2 = min(frame.shape[1], left + target_width)
+            y2 = min(frame.shape[0], top + target_height)
+            if x1 >= x2 or y1 >= y2:
+                return
+
+            glasses_x1, glasses_y1 = x1 - left, y1 - top
+            cropped = resized[
+                glasses_y1 : glasses_y1 + y2 - y1,
+                glasses_x1 : glasses_x1 + x2 - x1,
+            ]
+            foreground = cropped[:, :, :3].astype("float32")
+            alpha = cropped[:, :, 3:4].astype("float32") / 255.0
+            background = frame[y1:y2, x1:x2].astype("float32")
+            frame[y1:y2, x1:x2] = (foreground * alpha + background * (1.0 - alpha)).astype(
+                "uint8"
+            )
         return frame

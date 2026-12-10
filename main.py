@@ -13,6 +13,7 @@ fig, ax = plt.subplots(num="Webcam Feed", figsize=(9, 7))
 ax.set_axis_off()
 filters = {
     "Visage": Filter.face_filter,
+    "Lunettes de soleil" : Filter.overlay_sunglasses,
     "Binary threshold": Filter.binary_threshold,
     "Invert colors": Filter.inverse_colors,
     "To zero": Filter.to_zero,
