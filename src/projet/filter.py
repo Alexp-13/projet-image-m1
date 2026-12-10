@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+from src.projet.face_detection import load_cascade, detect_faces
 
 
 class Filter:
@@ -77,7 +78,11 @@ class Filter:
         return sketch
 
     @staticmethod
-    def face_filter(frame, faces):
+    def face_filter(frame):
+        FACE_CASCADE_PATH = "./haarcascade_frontalface_alt.xml"
+        FACE_CASCADE = load_cascade(FACE_CASCADE_PATH)
+
+        faces = detect_faces(frame, FACE_CASCADE)
         filter = cv2.imread("./src/assets/mask2.png", cv2.IMREAD_UNCHANGED)
         for (x, y, w, h) in faces:
             roi = frame[y:y+h, x:x+w]
@@ -87,3 +92,5 @@ class Filter:
             for c in range(3):
                 roi[:, :, c] = (alpha * filtre_bgr[:, :, c]) + ((1 - alpha) * roi[:, :, c])
             frame[y:y+h, x:x+w] = roi
+
+        return frame

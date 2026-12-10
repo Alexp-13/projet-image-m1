@@ -3,10 +3,6 @@ import matplotlib.pyplot as plt
 from matplotlib.widgets import CheckButtons, Slider
 
 from projet.filter import Filter
-from src.projet.face_detection import load_cascade, detect_faces
-
-FACE_CASCADE_PATH = "./haarcascade_frontalface_alt.xml"
-FACE_CASCADE = load_cascade(FACE_CASCADE_PATH)
 
 cap = cv2.VideoCapture(0)
 if not cap.isOpened():
@@ -16,6 +12,7 @@ if not cap.isOpened():
 fig, ax = plt.subplots(num="Webcam Feed", figsize=(9, 7))
 ax.set_axis_off()
 filters = {
+    "Visage": Filter.face_filter,
     "Binary threshold": Filter.binary_threshold,
     "Invert colors": Filter.inverse_colors,
     "To zero": Filter.to_zero,
@@ -27,7 +24,7 @@ filters = {
     "Image gradient - Laplacian": Filter.laplacian,
     "Canny edge detection": Filter.canny_edge_detection,
     "Sépia": Filter.sepia,
-    "Crayon": Filter.pencil_sketch,
+    "Crayon": Filter.pencil_sketch
 }
 filter_sliders = {
     "Binary threshold": dict(valmin=0, valmax=255, valinit=100, valstep=1),
@@ -54,8 +51,6 @@ try:
         if not ret:
             print("Failed to grab frame")
             break
-
-        detect_faces(frame, FACE_CASCADE)
 
         for label in controls.get_checked_labels():
             if label in sliders:
