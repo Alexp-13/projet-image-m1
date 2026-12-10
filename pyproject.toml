@@ -7,7 +7,10 @@ authors = [
     { name = "Perez Alexandre", email = "alexandre.perez.1@etu.univ-amu.fr" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "opencv-python<5",
+]
 
 [project.scripts]
 projet = "projet:main"
