@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Poids préentraînés YOLOv3
+/models/yolo/yolov3.weights
